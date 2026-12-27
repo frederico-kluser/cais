@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cais • Downloads do YouTube</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.6A9 9 0 0 1 10.4 3.1 9 9 0 1 0 20.9 13.6Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2-1 2.4-2 .9-2.5-.4L2.4 8.4 4 10.5v3l-1.6 2.1 2.1 3.5 2.5-.4 2 .9 1 2.4h4l1-2.4 2-.9 2.5.4 2.1-3.5-1.6-2.1v-3l1.6-2.1-2.1-3.5-2.5.4-2-.9L14 2Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M12 16l-3 3a4.24 4.24 0 0 1-6-6l3-3m12 4 3-3a4.24 4.24 0 0 0-6-6l-3 3"/><path d="M8.7 15.3 15.3 8.7"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1.3"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-quality" viewBox="0 0 24 24"><path d="M4 20v-4m5 4v-8m5 8V8m5 12V4" stroke-width="2.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 11h8m-8 6h6m8-6v10m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6m3-4v5l3.5 2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.7 8M3 4v6h6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+  </svg>
+  <header class="shell top">
+    <div class="brand"><img src="mark.svg" width="39" height="39" alt="">Cais</div>
+    <div class="utilities">
+      <span class="status" id="connection" role="status">Conectando</span>
+      <span class="divider"></span>
+      <button class="icon" id="theme" aria-label="Alternar tema" title="Alternar tema"><svg><use href="#i-moon"/></svg></button>
+      <button class="icon" id="settings" aria-label="Configurações" title="Configurações"><svg><use href="#i-settings"/></svg></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="card" aria-label="Novo download">
+      <div class="hero">
+        <h1>Novo download</h1>
+        <p id="intro">Cole o link de um vídeo ou de uma playlist do YouTube.</p>
+        <form id="inspect" autocomplete="off">
+          <div class="urlbox">
+            <svg><use href="#i-link"/></svg>
+            <input id="url" type="text" aria-label="Link do YouTube" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="8192" placeholder="https://www.youtube.com/…">
+            <button type="button" id="paste" class="paste"><svg><use href="#i-clipboard"/></svg>Colar</button>
+          </div>
+          <button type="submit" id="analyze" class="primary">Analisar<svg><use href="#i-arrow"/></svg></button>
+        </form>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <span id="mode-label">Formato</span>
+          <div class="segments" role="group" aria-labelledby="mode-label">
+            <button id="video" aria-pressed="true"><svg><use href="#i-video"/></svg>Vídeo + áudio</button>
+            <button id="audio" aria-pressed="false"><svg><use href="#i-audio"/></svg>Só áudio</button>
+          </div>
+        </div>
+        <label class="control" for="quality"><span>Qualidade</span>
+          <span class="field"><svg><use href="#i-quality"/></svg>
+            <select id="quality"><option>Melhor disponível</option></select>
+            <svg><use href="#i-down"/></svg>
+          </span>
+        </label>
+        <div class="control destination">
+          <span>Salvar em</span>
+          <button class="field" id="folder"><svg><use href="#i-folder"/></svg><span id="location">Carregando…</span><svg><use href="#i-out"/></svg></button>
+        </div>
+      </div>
+      <div class="feedback" id="feedback" role="alert" hidden></div>
+      <div class="scope" id="scope" hidden>
+        <span>O link também inclui uma playlist.</span>
+        <button id="scopeList" class="small">Playlist inteira</button>
+        <button id="scopeSingle" class="small">Só este vídeo</button>
+      </div>
+      <section class="result" id="result" hidden aria-label="Resultado da análise">
+        <div class="result-head">
+          <div id="poster"></div>
+          <div class="info"><h2 id="resultTitle" tabindex="-1"></h2><p id="meta"></p></div>
+          <button class="icon" id="dismiss" title="Fechar análise" aria-label="Fechar análise"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div id="playlist">
+          <div class="tools">
+            <label class="check"><input id="all" type="checkbox"><span id="allLabel">Selecionar todos</span></label>
+            <label class="filter"><svg><use href="#i-search"/></svg><input type="search" id="search" aria-label="Buscar na playlist" placeholder="Buscar na playlist"></label>
+          </div>
+          <div id="tracks"></div>
+        </div>
+        <div class="bottom">
+          <div><strong id="summary" role="status"></strong><p id="hint"></p></div>
+          <button id="enqueue" class="primary"></button>
+        </div>
+      </section>
+    </section>
+    <section class="activity" aria-label="Atividade">
+      <div class="tabrow">
+        <nav aria-label="Downloads">
+          <button id="queue" aria-pressed="true"><svg><use href="#i-list"/></svg>Fila de downloads<span id="count">0</span></button>
+          <button id="history" aria-pressed="false"><svg><use href="#i-history"/></svg>Histórico</button>
+        </nav>
+        <button id="manage" class="plain" hidden></button>
+      </div>
+      <div id="rows"></div>
+      <div id="empty">
+        <svg class="boat" viewBox="0 0 158 88" aria-hidden="true">
+          <circle cx="100" cy="34" r="27" fill="#fa9766" opacity=".2"/>
+          <circle cx="101" cy="34" r="20" fill="#ffb184"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 51h24m-14-5h10m80 6h28m-13-5h17m-24 27h13m-109-1h18m21 7h39" stroke="#8cbbca" stroke-width="2"/>
+            <path d="M30 19q6-1 9 5 4-7 10-6m64-7q5 0 7 4 3-5 8-5" stroke="currentColor" stroke-width="2"/>
+            <path d="M76 55V9" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M77 9 92 13 77 17" fill="#ff6932" stroke="#f26022" stroke-width="1.5"/>
+            <path d="M71 18 45 50h26Z" fill="#fdfbf3" stroke="currentColor" stroke-width="2"/>
+            <path d="M81 22q17 12 23 28H81Z" fill="#ff733a" stroke="currentColor" stroke-width="2"/>
+            <path d="M38 56h78l-10 12H49Z" fill="#20425b" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 66q7 5 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0" stroke="#4196a9" stroke-width="2.5"/>
+            <path d="M49 73q7 4 14 0t14 0 14 0 14 0" stroke="#8cbbca" stroke-width="2"/>
+          </g>
+        </svg>
+        <h2 id="emptyTitle">Sua fila está vazia</h2>
+        <p id="emptyText">Os downloads em andamento aparecerão aqui.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="preferences">
+    <div class="modal-title"><h2>Configurações</h2><button class="icon close" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+    <h3>Pasta de downloads</h3>
+    <div class="path"><code id="path"></code><button class="icon" id="copy" title="Copiar caminho" aria-label="Copiar caminho"><svg><use href="#i-clipboard"/></svg></button></div>
+    <p id="pathHelp"></p>
+    <label class="check"><input id="remember" type="checkbox">Lembrar formato e qualidade</label>
+    <h3>Componentes locais</h3>
+    <div id="dependencies"></div>
+    <p class="legal">Use apenas para downloads autorizados pelos <a href="https://www.youtube.com/static?template=terms&amp;gl=BR" target="_blank" rel="noopener noreferrer">termos do YouTube</a> e pelos titulares dos direitos.</p>
+    <div class="modal-end"><span id="version"></span><button class="small close">Fechar</button></div>
+  </dialog>
+  <dialog id="confirm">
+    <h2 id="question"></h2><p id="detail"></p>
+    <form method="dialog" class="modal-end"><button class="small" value="no">Voltar</button><button class="primary" value="yes" id="accept"></button></form>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>

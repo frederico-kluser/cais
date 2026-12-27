@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+downloads/*
+!downloads/.gitkeep
+.cais.sqlite3*
+.cais-*/
+.DS_Store
+.env
+.env.*
+.ruff_cache/
+*.mp3
+*.mp4
+*.webm
+*.m4a
+*.part
+*.zip
