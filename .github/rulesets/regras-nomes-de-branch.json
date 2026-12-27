@@ -15,8 +15,6 @@
         "refs/heads/feat/**/*",
         "refs/heads/fix/*",
         "refs/heads/fix/**/*",
-        "refs/heads/chore/*",
-        "refs/heads/chore/**/*",
         "refs/heads/docs/*",
         "refs/heads/docs/**/*",
         "refs/heads/style/*",
@@ -49,12 +47,7 @@
   },
   "rules": [
     { "type": "creation" },
-    {
-      "type": "update",
-      "parameters": {
-        "update_allows_fetch_and_merge": false
-      }
-    }
+    { "type": "update" }
   ],
   "bypass_actors": []
 }

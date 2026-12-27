@@ -2,7 +2,7 @@
 
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-24735b)](LICENSE)
 [![Python 3.11 ou superior](https://img.shields.io/badge/Python-3.11%2B-306998)](https://www.python.org/downloads/)
-[![Testes no GitHub Actions](https://img.shields.io/badge/testes-GitHub%20Actions-2160ab)](https://github.com/frederico-kluser/cais/actions)
+[![Testes no GitHub Actions](https://github.com/frederico-kluser/cais/actions/workflows/ci.yml/badge.svg)](https://github.com/frederico-kluser/cais/actions)
 
 Uma interface em português para baixar vídeos e playlists do YouTube no seu computador. Escolha **Vídeo + áudio (MP4)** ou **Só áudio (MP3)**, defina a qualidade e confira os itens antes de iniciar. Toda a playlist disponível já vem marcada.
 
