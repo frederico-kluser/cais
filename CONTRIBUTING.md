@@ -10,7 +10,7 @@ Crie um fork e clone a sua cópia. Instale Python 3.11 ou superior, FFmpeg, ffpr
 git switch -c fix/nome-da-playlist
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements-dev.txt
 ```
 
 Inclua um teste que reproduza o problema. Os testes de mídia geram arquivos locais temporários com FFmpeg e funcionam sem acesso ao YouTube. Confira se algum teste foi ignorado por falta de dependências.
@@ -23,6 +23,17 @@ python -m unittest discover -v
 ```
 
 Para conferir a interface sem alterar seu histórico, use `python -m cais --dir ./downloads --open`. Se mudar o contêiner, siga também a [inicialização pelo Docker Compose](README.md#docker-compose).
+
+Em Linux x86-64 com CPython 3.11, rode também `python -m tests.fuzz_titles -runs=10000 -max_len=512 -len_control=0`. Esse teste usa Atheris para gerar títulos de playlists, validar nomes de arquivos e verificar se normalizar um título duas vezes produz o mesmo resultado.
+
+## Atualizar dependências
+
+A instalação local usa `requirements.txt`. O Docker e os testes usam `requirements.lock`. As ferramentas de desenvolvimento ficam em `requirements-tools.in` e `requirements-tools.lock`. A cada mudança de versão, gere novamente o arquivo correspondente com [uv](https://github.com/astral-sh/uv), revise a diferença e rode os testes.
+
+```bash
+uv pip compile requirements.txt --python-version 3.11 --generate-hashes --universal --upgrade -o requirements.lock
+uv pip compile requirements-tools.in --python-version 3.11 --generate-hashes --universal --upgrade -o requirements-tools.lock
+```
 
 ## Como enviar
 

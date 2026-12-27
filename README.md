@@ -61,6 +61,8 @@ CAIS_UID="$(id -u)" CAIS_GID="$(id -g)" docker compose up --build
 
 Se estiver usando Docker rootless, verifique o mapeamento de usuários do seu daemon. A pasta é montada diretamente em `/downloads`. O contêiner escuta internamente em todas as interfaces, com publicação apenas em `127.0.0.1:8765` no host. Não exponha essa porta na rede.
 
+O Docker e a integração contínua verificam os pacotes Python com os hashes registrados em `requirements.lock`. A opção `--atualizar` é exclusiva da instalação local.
+
 ## Como usar
 
 1. Cole o link em **Novo download** e clique em **Analisar**. O Cais aceita vídeos, Shorts, links curtos youtu.be, playlists e reprises disponíveis. Se um link tiver vídeo e lista, escolha **Só este vídeo** ou **Playlist inteira**.
@@ -80,7 +82,7 @@ O Cais conclui um arquivo por vez e valida as faixas com o ffprobe antes de grav
 | Usar outra porta | `python3 iniciar.py --port 9000` |
 | Iniciar sem abrir o navegador | `python3 iniciar.py --sem-navegador` |
 | Atualizar o yt-dlp e componentes no ambiente local | `python3 iniciar.py --atualizar` |
-| Atualizar as dependências do contêiner | `docker compose build --pull --no-cache` e depois `docker compose up` |
+| Reconstruir o contêiner após atualizar o código | `docker compose build --pull --no-cache` e depois `docker compose up` |
 
 Na engrenagem, ative **Lembrar formato e qualidade** se quiser salvar essas preferências no navegador. A escolha entre tema claro e escuro é lembrada automaticamente.
 
@@ -101,7 +103,7 @@ O servidor usa Python, a biblioteca padrão e SQLite. O frontend é HTML, CSS e 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements-dev.txt
 ruff check
 ruff format --check
 node --check web/app.js

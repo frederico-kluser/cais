@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from cais import __main__ as cli
-from cais.jobs import Jobs
+from cais.jobs import Jobs, safe_stem
 
 
 class FolderTests(unittest.TestCase):
@@ -39,6 +39,15 @@ class FolderTests(unittest.TestCase):
         with patch.object(cli.sys, "platform", "darwin"):
             self.assertEqual(cli.default_folder(), self.home / "Downloads" / "Cais")
         self.run.assert_not_called()
+
+    def test_normalized_playlist_names_are_stable(self):
+        self.assertEqual(safe_stem("Ac\x00\u0327a\u0303o"), "Ação")
+        self.assertEqual(safe_stem("..." + " " * 200 + "Aula 1"), "Aula 1")
+        for title in ("CON." + "a" * 200, "Vídeos" * 80, " . / .. "):
+            name = safe_stem(title)
+            self.assertTrue(name)
+            self.assertLessEqual(len(name.encode()), 160)
+            self.assertEqual(safe_stem(name), name)
 
     def test_explicit_folder_overrides_environment_and_xdg(self):
         for args, expected in (([], "ambiente"), (["--dir", str(self.home / "escolhida")], "escolhida")):

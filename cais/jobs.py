@@ -31,12 +31,13 @@ def validate_format(mode, quality):
 
 def safe_stem(title: str) -> str:
     # Remove controles e caracteres inválidos em NTFS, inclusive em nomes vindos de terceiros.
-    name = unicodedata.normalize("NFC", title)
-    name = "".join(ch for ch in name if not unicodedata.category(ch).startswith("C"))
+    name = "".join(ch for ch in title if not unicodedata.category(ch).startswith("C"))
+    name = unicodedata.normalize("NFC", name)
     name = re.sub(r'[<>:"/\\|?*]+', " ", name)
-    name = " ".join(name.split()).encode("utf-8")[:160].decode("utf-8", "ignore").strip(" .")
+    name = " ".join(name.split()).strip(" .")
     if re.match(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)", name, re.IGNORECASE):
         name = "_" + name
+    name = name.encode("utf-8")[:160].decode("utf-8", "ignore").rstrip(" .")
     return name or "Download"
 
 
