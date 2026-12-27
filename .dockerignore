@@ -1,6 +1,6 @@
 # Somente as dependências e o código necessários para executar o Cais.
 **
-!requirements.txt
+!requirements.lock
 !cais/
 !cais/**
 !web/

@@ -1,2 +1,2 @@
--r requirements.txt
-ruff==0.17.8
+-r requirements.lock
+-r requirements-tools.lock

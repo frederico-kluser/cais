@@ -22,9 +22,12 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
       - run: node --check web/app.js
       - run: python -m unittest discover -v
+      - name: Conferir nomes de arquivo com títulos gerados
+        if: matrix.python == '3.11'
+        run: python -m tests.fuzz_titles -runs=10000 -max_len=512 -len_control=0
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -39,6 +42,13 @@ jobs:
           export CAIS_UID CAIS_GID
           docker compose config --quiet
           docker compose up --build --wait --wait-timeout 90
-          curl -fsS http://127.0.0.1:8765/api/config | python -c 'import json,sys; assert all(json.load(sys.stdin)["deps"].values())'
+          python3 - <<'PYTHON'
+          import json
+          from urllib.request import urlopen
+          with urlopen("http://127.0.0.1:8765/api/config", timeout=10) as response:
+              config = json.load(response)
+          assert config["container"] and config["path"] == "./downloads"
+          assert all(config["deps"][key] for key in ("ffmpeg", "ffprobe", "yt_dlp", "javascript"))
+          PYTHON
       - if: always()
         run: docker compose down
