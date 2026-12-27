@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Relatar uma vulnerabilidade
+    url: https://github.com/frederico-kluser/cais/security/advisories/new
+    about: Envie um relatório privado ao mantenedor.
