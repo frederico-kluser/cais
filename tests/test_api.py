@@ -235,6 +235,14 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(done, {running["id"]: "canceled", waiting["id"]: "done"})
         self.assertTrue((self.folder / "Exemplo" / "03 - Pausa.mp4").is_file())
 
+    def test_only_public_assets_are_served(self):
+        with patch("cais.server.WEB", self.folder):
+            (self.folder / "index.html").write_bytes(b"Cais")
+            (self.folder / "rascunho.txt").write_bytes(b"Anotacoes")
+            self.assertEqual(self.request("/")[1], b"Cais")
+            self.assertEqual(self.request("/index.html?v=1")[1], b"Cais")
+            self.request("/rascunho.txt", status=404)
+
     def test_local_access_and_media_errors(self):
         self.assertTrue(self.request("/api/health")["ok"])
         self.assertEqual(self.request("/api/config")["path"], str(self.folder.resolve()))

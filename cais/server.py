@@ -22,15 +22,17 @@ from .jobs import Jobs, playlist_folder
 from .links import canonical_url
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-MIME = {
-    "html": "text/html; charset=utf-8",
-    "css": "text/css; charset=utf-8",
-    "js": "text/javascript; charset=utf-8",
-    "webp": "image/webp",
-    "svg": "image/svg+xml",
-    "woff2": "font/woff2",
-    "txt": "text/plain; charset=utf-8",
+ASSETS = {
+    "index.html": "text/html; charset=utf-8",
+    "style.css": "text/css; charset=utf-8",
+    "app.js": "text/javascript; charset=utf-8",
+    "farol.webp": "image/webp",
+    "mark.svg": "image/svg+xml",
+    "dm.woff2": "font/woff2",
+    "OFL.txt": "text/plain; charset=utf-8",
 }
+STATIC_ROUTES = {f"/{name}": (name, mime) for name, mime in ASSETS.items()}
+STATIC_ROUTES["/"] = STATIC_ROUTES["/index.html"]
 ID = re.compile("[0-9a-f]{32}")
 
 
@@ -176,11 +178,13 @@ class Handler(BaseHTTPRequestHandler):
                     self._headers(200, kind, os.fstat(data.fileno()).st_size, file.name)
                     shutil.copyfileobj(data, self.wfile, length=256 * 1024)
                 return
-            if path == "/":
-                path = "/index.html"
-            if re.fullmatch(r"/[a-zA-Z0-9_-]+\.[a-z0-9]+", path) and path.split(".")[-1] in MIME:
-                data = (WEB / path[1:]).read_bytes()
-                self._headers(200, MIME[path.split(".")[-1]], len(data))
+            if path in STATIC_ROUTES:
+                name, mime = STATIC_ROUTES[path]
+                asset = WEB / name
+                if asset.is_symlink():
+                    raise FileNotFoundError()
+                data = asset.read_bytes()
+                self._headers(200, mime, len(data))
                 self.wfile.write(data)
                 return
         except FileNotFoundError:
