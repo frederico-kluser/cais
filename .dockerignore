@@ -1,0 +1,10 @@
+# Somente as dependências e o código necessários para executar o Cais.
+**
+!requirements.txt
+!cais/
+!cais/**
+!web/
+!web/**
+**/__pycache__/
+**/*.py[cod]
+**/.DS_Store
