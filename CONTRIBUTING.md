@@ -28,11 +28,11 @@ Em Linux x86-64 com CPython 3.11, rode também `python -m tests.fuzz_titles -run
 
 ## Atualizar dependências
 
-A instalação local usa `requirements.txt`. O Docker e os testes usam `requirements.lock`. As ferramentas de desenvolvimento ficam em `requirements-tools.in` e `requirements-tools.lock`. A cada mudança de versão, gere novamente o arquivo correspondente com [uv](https://github.com/astral-sh/uv), revise a diferença e rode os testes.
+A primeira instalação local, o Docker e os testes usam `requirements-pinned.txt`. O inicializador usa `requirements.txt` quando recebe `--atualizar`. As ferramentas de desenvolvimento ficam em `requirements-tools.in` e `requirements-tools.txt`. A cada mudança de versão, gere novamente o arquivo correspondente com [uv](https://github.com/astral-sh/uv), revise a diferença e rode os testes.
 
 ```bash
-uv pip compile requirements.txt --python-version 3.11 --generate-hashes --universal --upgrade -o requirements.lock
-uv pip compile requirements-tools.in --python-version 3.11 --generate-hashes --universal --upgrade -o requirements-tools.lock
+uv pip compile requirements.txt --python-version 3.11 --generate-hashes --universal --upgrade -o requirements-pinned.txt
+uv pip compile requirements-tools.in --python-version 3.11 --generate-hashes --universal --upgrade -o requirements-tools.txt
 ```
 
 ## Como enviar

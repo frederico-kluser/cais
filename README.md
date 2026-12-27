@@ -42,7 +42,25 @@ Use `xdg-user-dir VIDEOS` para conferir o destino no Linux. Se a consulta falhar
 
 Confirme as versões com `python3 --version`, `ffmpeg -version`, `ffprobe -version` e `node --version` ou `deno --version`. A engrenagem na página mostra os componentes detectados. Em versões antigas do Debian ou Ubuntu, confira se o Python tem pelo menos a versão 3.11.
 
-### Docker Compose
+## Comando `youtube` no Linux e no macOS
+
+Para abrir o Cais de qualquer terminal, crie um link para o inicializador. Execute uma vez na pasta do projeto e mantenha o projeto nesse local.
+
+```bash
+mkdir -p "$HOME/.local/bin"
+chmod +x iniciar.py
+ln -s "$PWD/iniciar.py" "$HOME/.local/bin/youtube"
+```
+
+Se `~/.local/bin` ainda não estiver no `PATH`, acrescente `export PATH="$HOME/.local/bin:$PATH"` ao arquivo `~/.zshrc` ou `~/.bashrc` e abra outro terminal.
+
+Execute `youtube`. Pressione **Enter** para aceitar a pasta exibida, digite o caminho de outra pasta ou digite **?** e pressione **Enter** para escolher em uma janela. O seletor usa o Finder no macOS e requer KDialog ou Zenity no Linux. O Cais cria a pasta se necessário. Cada playlist fica em uma subpasta com o título dela.
+
+Para ir direto ao destino, use `youtube "$HOME/Downloads/Meus vídeos"`. Caminhos relativos partem da pasta atual do terminal. Use `youtube --sem-navegador` se quiser abrir o endereço manualmente.
+
+O navegador abre no próprio computador. Se a porta 8765 estiver ocupada, o comando tenta a 8766 e, em seguida, uma porta livre. O terminal mostra o endereço escolhido. **Ctrl+C no mesmo terminal encerra o servidor** e interrompe transferências em andamento. Para usar duas sessões ao mesmo tempo, escolha pastas diferentes.
+
+## Docker Compose
 
 Com o Docker Compose v2 instalado, execute na raiz do projeto.
 
@@ -61,7 +79,7 @@ CAIS_UID="$(id -u)" CAIS_GID="$(id -g)" docker compose up --build
 
 Se estiver usando Docker rootless, verifique o mapeamento de usuários do seu daemon. A pasta é montada diretamente em `/downloads`. O contêiner escuta internamente em todas as interfaces, com publicação apenas em `127.0.0.1:8765` no host. Não exponha essa porta na rede.
 
-O Docker e a integração contínua verificam os pacotes Python com os hashes registrados em `requirements.lock`. A opção `--atualizar` é exclusiva da instalação local.
+A primeira instalação local, o Docker e a integração contínua verificam os pacotes Python com os hashes registrados em `requirements-pinned.txt`. A opção `--atualizar` é exclusiva da instalação local.
 
 ## Como usar
 
@@ -116,6 +134,7 @@ Os testes usam mídia sintética silenciosa criada pelo FFmpeg, isolam o acesso 
 | Arquivo | Responsabilidade |
 | --- | --- |
 | `iniciar.py` | Ambiente virtual, instalação inicial e abertura |
+| `cais/terminal.py` | Escolha do destino no terminal ou em uma janela |
 | `cais/links.py` | Normalização de links para hosts e rotas permitidos |
 | `cais/media.py` | Inspeção, transferência, progresso, cancelamento e validação de mídia |
 | `cais/jobs.py` | Fila, nomes dos arquivos e histórico no SQLite |

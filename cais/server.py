@@ -40,13 +40,30 @@ class CaisServer(ThreadingHTTPServer):
     allow_reuse_address = True
 
     def __init__(self, folder: Path, port=8765, container=False):
+        self.folder_lock = None
         super().__init__(("0.0.0.0" if container else "127.0.0.1", port), Handler)
         self.container = container
-        self.jobs = Jobs(folder)
+        try:
+            if os.name == "posix":
+                import fcntl
+
+                # Impede outra instância de marcar a fila ativa como interrompida.
+                folder.mkdir(parents=True, exist_ok=True)
+                self.folder_lock = (folder / ".cais.sqlite3.lock").open("a")
+                try:
+                    fcntl.flock(self.folder_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError as exc:
+                    raise OSError(
+                        "O Cais já está usando essa pasta. Escolha outra ou encerre a sessão anterior."
+                    ) from exc
+            self.jobs = Jobs(folder)
+            self.deps = media.dependencies()
+        except BaseException:
+            self.server_close()
+            raise
         self.cache = {}
         self.guard = threading.Lock()
         self.slots = threading.BoundedSemaphore(2)
-        self.deps = media.dependencies()
         self.hosts = {f"{host}:{self.server_port}" for host in ("127.0.0.1", "localhost")}
 
     def inspect(self, data):
@@ -96,6 +113,8 @@ class CaisServer(ThreadingHTTPServer):
         super().server_close()
         if hasattr(self, "jobs"):
             self.jobs.close()
+        if self.folder_lock:
+            self.folder_lock.close()
 
 
 class Handler(BaseHTTPRequestHandler):
