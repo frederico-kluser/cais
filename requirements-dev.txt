@@ -1,2 +1,2 @@
--r requirements.lock
--r requirements-tools.lock
+-r requirements-pinned.txt
+-r requirements-tools.txt
